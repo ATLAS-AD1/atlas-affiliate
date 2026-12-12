@@ -110,7 +110,7 @@ function render(){
 let category=document.getElementById("filter").value;
 let box=document.getElementById("products");
 box.innerHTML="";
-offers.filter(o=>(o.name+" "+o.category).toLowerCase().includes(q)).forEach(o=>{
+offers.filter(o=>(o.name+" "+o.category).toLowerCase().includes(q) && (!category || o.category===category)).forEach(o=>{
 let card=document.createElement("div");
 card.className="card";
 let title=document.createElement("h3");title.textContent=o.name;
