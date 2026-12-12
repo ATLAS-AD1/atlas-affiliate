@@ -41,7 +41,23 @@ button{background:#d6b56d;color:#142018;font-weight:bold;cursor:pointer}
 <h3>Clicks: <span id="clicks">0</span></h3>
 </section>
 <h2 id="catalog">Catalogue des offres</h2>
-<input id="search" placeholder="Rechercher..." oninput="render()">
+<select id="filter" onchange="render()">
+<option value="">All Categories</option>
+<option>Trading & Brokers</option>
+<option>Cars</option>
+<option>Motorcycles</option>
+<option>Real Estate</option>
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Home & Furniture</option>
+<option>Travel & Hotels</option>
+<option>Education & Courses</option>
+<option>Beauty & Health</option>
+<option>Sports & Fitness</option>
+<option>Gaming</option>
+<option>Software & Digital Services</option>
+<option>Other</option>
+</select>
 <div id="products" class="products"></div>
 <section class="hero">
 <h2 id="addTitle">Ajouter une offre</h2>
