@@ -128,7 +128,7 @@ img.style.borderRadius="10px";
 let visit=document.createElement("button");visit.textContent="Visit offer";
 visit.onclick=()=>{clicks++;localStorage.setItem("atlasClicks",clicks);document.getElementById("clicks").textContent=clicks;window.open(o.url,"_blank","noopener");};
 let remove=document.createElement("button");remove.textContent="Remove";
-remove.onclick=()=>{offers=offers.filter(x=>x.id!==o.id);localStorage.setItem("atlasOffers",JSON.stringify(offers));render();}; card.append(img,title,cat,desc,visit,remove);box.appendChild(card);
+remove.onclick=()=>{offers=offers.filter(x=>x.id!==o.id);localStorage.setItem("atlasOffers",JSON.stringify(offers));render();}; card.append(img,title,cat,price,desc,visit,remove);box.appendChild(card);
 });
 }
 function changeLang(){
