@@ -115,7 +115,9 @@ offers.filter(o=>(o.name+" "+o.category).toLowerCase().includes(q) && (!category
 let card=document.createElement("div");
 card.className="card";
 let title=document.createElement("h3");title.textContent=o.name;
-let cat=document.createElement("p");cat.textContent=o.category;
+let price=document.createElement("h3");
+price.textContent=o.price || "Prix sur demande";
+price.style.color="#d6b56d";
 let img=document.createElement("img");
 img.src=o.image || "https://placehold.co/600x400/15221d/d6b56d?text=Atlas+Affiliate";
 img.alt=o.name;
