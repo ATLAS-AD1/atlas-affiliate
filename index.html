@@ -95,6 +95,7 @@ let url=document.getElementById("url").value.trim();
 if(!name||!url){alert("Enter a product name and affiliate link");return;}
 offers.push({
 id:Date.now(),name,
+price:document.getElementById("price").value,
 category:document.getElementById("category").value,
 url,image:document.getElementById("image").value,
 description:document.getElementById("description").value
