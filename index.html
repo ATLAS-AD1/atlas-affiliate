@@ -8,60 +8,138 @@
 <title>Atlas Affiliate</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d1512;color:#f5f2e9;font-family:Arial,sans-serif}
-header{padding:22px;background:#15221d;border-bottom:1px solid #d6b56d}
+body{
+ margin:0;
+ background:#0d1512;
+ color:#f5f2e9;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px;
+ background:#15221d;
+ border-bottom:1px solid #d6b56d;
+ text-align:center
+}
 h1{color:#d6b56d;margin:0}
-main{max-width:1000px;margin:auto;padding:20px}
-.hero{padding:25px;background:#1c2d26;border-radius:18px;margin-bottom:20px}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{
+ padding:25px;
+ background:#1c2d26;
+ border-radius:18px;
+ margin-bottom:20px;
+ text-align:center
+}
 h2{color:#d6b56d}
-input,select,button,textarea{padding:12px;border-radius:10px;border:1px solid #405448;background:#15221d;color:white;width:100%;margin:5px 0}
-button{background:#d6b56d;color:#142018;font-weight:bold;cursor:pointer}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
-.card{background:#15221d;padding:16px;border-radius:15px;border:1px solid #405448}
+input,select,button,textarea{
+ padding:12px;
+ border-radius:10px;
+ border:1px solid #405448;
+ background:#15221d;
+ color:white;
+ width:100%;
+ margin:5px 0
+}
+button{
+ background:#d6b56d;
+ color:#142018;
+ font-weight:bold;
+ cursor:pointer
+}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+ margin-top:20px
+}
+.card{
+ background:#15221d;
+ padding:16px;
+ border-radius:15px;
+ border:1px solid #405448
+}
 .card h3{color:#d6b56d}
+.card img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ border-radius:10px;
+ background:#1c2d26
+}
+.price{
+ color:#d6b56d;
+ font-size:19px;
+ font-weight:bold
+}
 .small{color:#aab7ae;font-size:13px}
+.stats{
+ display:flex;
+ justify-content:center;
+ gap:25px;
+ flex-wrap:wrap
+}
+.delete{background:#8b3434;color:white}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aab7ae;
+ font-size:13px
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>ATLAS AFFILIATE</h1>
-<p class="small">Discover. Share. Earn.</p>
+<h1>🌍 ATLAS AFFILIATE</h1>
+<p class="small">Discover • Share • Earn</p>
+
 <select id="lang" onchange="changeLang()">
-<option value="fr">Français</option>
-<option value="ar">العربية</option>
-<option value="en">English</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="ar">🇲🇦 العربية</option>
+<option value="en">🇬🇧 English</option>
 </select>
 </header>
+
 <main>
+
 <section class="hero">
 <h2 id="welcome">Découvrez. Partagez. Gagnez.</h2>
-<p id="intro">Votre catalogue professionnel de produits et offres.</p>
-<h3>Clicks: <span id="clicks">0</span></h3>
+<p id="intro">Votre plateforme mondiale de produits et offres.</p>
+
+<div class="stats">
+<h3>👆 Clicks: <span id="clicks">0</span></h3>
+<h3>🛍️ Offers: <span id="total">0</span></h3>
+</div>
 </section>
-<h2 id="catalog">Catalogue des offres</h2>
+
+<h2 id="catalog">🛍️ Catalogue des offres</h2>
+
+<input
+ id="search"
+ placeholder="🔎 Rechercher un produit..."
+ oninput="render()"
+>
+
 <select id="filter" onchange="render()">
-<option value="">All Categories</option>
-<option>Trading & Brokers</option>
-<option>Cars</option>
-<option>Motorcycles</option>
-<option>Real Estate</option>
-<option>Electronics</option>
-<option>Fashion</option>
-<option>Home & Furniture</option>
-<option>Travel & Hotels</option>
-<option>Education & Courses</option>
-<option>Beauty & Health</option>
-<option>Sports & Fitness</option>
-<option>Gaming</option>
-<option>Software & Digital Services</option>
-<option>Other</option>
+<option value="">🌍 All Categories</option>
 </select>
+
 <div id="products" class="products"></div>
+
 <section class="hero">
-<h2 id="addTitle">Ajouter une offre</h2>
-<input id="price" type="text" placeholder="Prix du produit (ex: 299 DH)">
+<h2 id="addTitle">➕ Ajouter une offre</h2>
+
+<input id="name" placeholder="Nom du produit">
+
+<input
+ id="price"
+ type="text"
+ placeholder="💰 Prix (ex: 299 DH)"
+>
+
 <select id="category">
 <option>Trading & Brokers</option>
 <option>Cars</option>
@@ -78,78 +156,276 @@ button{background:#d6b56d;color:#142018;font-weight:bold;cursor:pointer}
 <option>Software & Digital Services</option>
 <option>Other</option>
 </select>
-<input id="url" placeholder="Lien Affiliate https://..." type="url">
-<input id="image" placeholder="Lien image (optionnel)">
-<textarea id="description" placeholder="Description"></textarea>
-<button onclick="addOffer()" id="save">Enregistrer</button>
+
+<input
+ id="url"
+ type="url"
+ placeholder="🔗 Affiliate link https://..."
+>
+
+<input
+ id="image"
+ type="url"
+ placeholder="🖼️ Image URL (optional)"
+>
+
+<textarea
+ id="description"
+ placeholder="Description du produit..."
+></textarea>
+
+<button onclick="addOffer()" id="save">
+➕ Enregistrer l'offre
+</button>
 </section>
-<p class="small">Affiliate disclosure: some links may earn a commission. This app does not process payments or verify sales.</p>
+
+<p class="small">
+Affiliate disclosure: Some links may earn a commission.
+Atlas Affiliate does not process payments or verify sales.
+</p>
+
 </main>
+
+<footer>
+🌍 ATLAS AFFILIATE © 2026
+<br>
+Discover • Share • Earn
+</footer>
+
 <script>
-let offers=JSON.parse(localStorage.getItem("atlasOffers")||"[]");
-let clicks=Number(localStorage.getItem("atlasClicks")||0);
-document.getElementById("clicks").textContent=clicks;
+const categories = [
+"Trading & Brokers",
+"Cars",
+"Motorcycles",
+"Real Estate",
+"Electronics",
+"Fashion",
+"Home & Furniture",
+"Travel & Hotels",
+"Education & Courses",
+"Beauty & Health",
+"Sports & Fitness",
+"Gaming",
+"Software & Digital Services",
+"Other"
+];
+
+const icons = {
+"Trading & Brokers":"📈",
+"Cars":"🚗",
+"Motorcycles":"🏍️",
+"Real Estate":"🏠",
+"Electronics":"📱",
+"Fashion":"👕",
+"Home & Furniture":"🛋️",
+"Travel & Hotels":"✈️",
+"Education & Courses":"🎓",
+"Beauty & Health":"💄",
+"Sports & Fitness":"⚽",
+"Gaming":"🎮",
+"Software & Digital Services":"💻",
+"Other":"🌍"
+};
+
+let offers = [];
+let clicks = Number(localStorage.getItem("atlasClicks") || 0);
+
+try {
+ offers = JSON.parse(localStorage.getItem("atlasOffers") || "[]");
+ if (!Array.isArray(offers)) offers = [];
+} catch(e) {
+ offers = [];
+}
+
+document.getElementById("clicks").textContent = clicks;
+
+function saveData(){
+ localStorage.setItem("atlasOffers",JSON.stringify(offers));
+ localStorage.setItem("atlasClicks",String(clicks));
+}
+
+function loadCategories(){
+ const filter = document.getElementById("filter");
+
+ categories.forEach(category=>{
+  const option = document.createElement("option");
+  option.value = category;
+  option.textContent = (icons[category] || "🌍") + " " + category;
+  filter.appendChild(option);
+ });
+}
+
 function addOffer(){
-let name=document.getElementById("name").value.trim();
-let url=document.getElementById("url").value.trim();
-if(!name||!url){alert("Enter a product name and affiliate link");return;}
-offers.push({
-id:Date.now(),name,
-price:document.getElementById("price").value,
-category:document.getElementById("category").value,
-url,image:document.getElementById("image").value,
-description:document.getElementById("description").value
-});
-localStorage.setItem("atlasOffers",JSON.stringify(offers));
-document.getElementById("name").value="";
-document.getElementById("url").value="";
-document.getElementById("image").value="";
-document.getElementById("description").value="";
-render();
+ const name = document.getElementById("name").value.trim();
+ const price = document.getElementById("price").value.trim();
+ const category = document.getElementById("category").value;
+ const url = document.getElementById("url").value.trim();
+ const image = document.getElementById("image").value.trim();
+ const description = document.getElementById("description").value.trim();
+
+ if(!name || !url){
+  alert("Enter a product name and affiliate link.");
+  return;
+ }
+
+ try {
+  const link = new URL(url);
+  if(link.protocol !== "https:" && link.protocol !== "http:"){
+   alert("Please enter a valid web link.");
+   return;
+  }
+ } catch(e) {
+  alert("Please enter a valid affiliate link.");
+  return;
+ }
+
+ if(image){
+  try {
+   const imageURL = new URL(image);
+   if(imageURL.protocol !== "https:" && imageURL.protocol !== "http:"){
+    alert("Please enter a valid image link.");
+    return;
+   }
+  } catch(e) {
+   alert("Please enter a valid image link.");
+   return;
+  }
+ }
+
+ offers.push({
+  id:Date.now(),
+  name,
+  price,
+  category,
+  url,
+  image,
+  description
+ });
+
+ saveData();
+
+ ["name","price","url","image","description"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ render();
+ alert("Offer added successfully!");
 }
+
 function render(){
-let category=document.getElementById("filter").value;
-let box=document.getElementById("products");
-box.innerHTML="";
-offers.filter(o=>(o.name+" "+o.category).toLowerCase().includes(q) && (!category || o.category===category)).forEach(o=>{
-let card=document.createElement("div");
-card.className="card";
-let title=document.createElement("h3");title.textContent=o.name;
-let price=document.createElement("h3");
-price.textContent=o.price || "Prix sur demande";
-price.style.color="#d6b56d";
-let img=document.createElement("img");
-img.src=o.image || "https://placehold.co/600x400/15221d/d6b56d?text=Atlas+Affiliate";
-img.alt=o.name;
-img.style.width="100%";
-img.style.height="180px";
-img.style.objectFit="cover";
-img.style.borderRadius="10px";
-let visit=document.createElement("button");visit.textContent="Visit offer";
-visit.onclick=()=>{clicks++;localStorage.setItem("atlasClicks",clicks);document.getElementById("clicks").textContent=clicks;window.open(o.url,"_blank","noopener");};
-let remove=document.createElement("button");remove.textContent="Remove";
-remove.onclick=()=>{offers=offers.filter(x=>x.id!==o.id);localStorage.setItem("atlasOffers",JSON.stringify(offers));render();}; card.append(img,title,cat,price,desc,visit,remove);box.appendChild(card);
-});
+ const q = document.getElementById("search").value.toLowerCase();
+ const category = document.getElementById("filter").value;
+ const box = document.getElementById("products");
+
+ box.innerHTML = "";
+
+ const filtered = offers.filter(o=>{
+  const matchesSearch =
+   (o.name + " " + o.category + " " + (o.description || ""))
+   .toLowerCase().includes(q);
+
+  const matchesCategory = !category || o.category === category;
+
+  return matchesSearch && matchesCategory;
+ });
+
+ filtered.forEach(o=>{
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const img = document.createElement("img");
+  img.alt = o.name;
+  img.src = o.image || "https://placehold.co/600x400/15221d/d6b56d?text=Atlas+Affiliate";
+  img.onerror = function(){
+   this.src = "https://placehold.co/600x400/15221d/d6b56d?text=Atlas+Affiliate";
+  };
+
+  const title = document.createElement("h3");
+  title.textContent = o.name;
+
+  const cat = document.createElement("p");
+  cat.textContent = (icons[o.category] || "🌍") + " " + o.category;
+
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = o.price || "Price on request";
+
+  const desc = document.createElement("p");
+  desc.textContent = o.description || "";
+
+  const visit = document.createElement("button");
+  visit.textContent = "🔗 Visit Offer";
+
+  visit.onclick = ()=>{
+   clicks++;
+   saveData();
+   document.getElementById("clicks").textContent = clicks;
+   window.open(o.url,"_blank","noopener,noreferrer");
+  };
+
+  const remove = document.createElement("button");
+  remove.textContent = "🗑️ Remove";
+  remove.className = "delete";
+
+  remove.onclick = ()=>{
+   if(confirm("Delete this offer?")){
+    offers = offers.filter(x=>x.id !== o.id);
+    saveData();
+    render();
+   }
+  };
+
+  card.append(img,title,cat,price,desc,visit,remove);
+  box.appendChild(card);
+ });
+
+ document.getElementById("total").textContent = offers.length;
 }
+
 function changeLang(){
-let l=document.getElementById("lang").value;
-let text={
-fr:["Découvrez. Partagez. Gagnez.","Votre catalogue professionnel de produits et offres.","Catalogue des offres","Ajouter une offre","Enregistrer"],
-en:["Discover. Share. Earn.","Your professional product and offer catalog.","Offer catalog","Add an offer","Save"],
-ar:["اكتشف. شارك. اربح.","كتالوجك الاحترافي للمنتجات والعروض.","كتالوج العروض","إضافة عرض","حفظ"]
-}[l];
-document.getElementById("welcome").textContent=text[0];
-document.getElementById("intro").textContent=text[1];
-document.getElementById("catalog").textContent=text[2];
-document.getElementById("addTitle").textContent=text[3];
-document.getElementById("save").textContent=text[4];
-document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ const l = document.getElementById("lang").value;
+
+ const text = {
+  fr:[
+   "Découvrez. Partagez. Gagnez.",
+   "Votre plateforme mondiale de produits et offres.",
+   "Catalogue des offres",
+   "Ajouter une offre",
+   "Enregistrer l'offre"
+  ],
+  en:[
+   "Discover. Share. Earn.",
+   "Your global platform for products and offers.",
+   "Offer Catalog",
+   "Add an Offer",
+   "Save Offer"
+  ],
+  ar:[
+   "اكتشف. شارك. اربح.",
+   "منصتك العالمية للمنتجات والعروض.",
+   "كتالوج العروض",
+   "إضافة عرض",
+   "حفظ العرض"
+  ]
+ };
+
+ document.getElementById("welcome").textContent = text[l][0];
+ document.getElementById("intro").textContent = text[l][1];
+ document.getElementById("catalog").textContent = text[l][2];
+ document.getElementById("addTitle").textContent = text[l][3];
+ document.getElementById("save").textContent = text[l][4];
+
+ document.documentElement.lang = l;
+ document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
 }
+
+loadCategories();
 render();
+
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
 </script>
+
 </body>
-  </html>
-  
+</html>
