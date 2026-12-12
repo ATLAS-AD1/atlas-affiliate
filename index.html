@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a17">
+<title>Atlas Affiliate</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1512;color:#f5f2e9;font-family:Arial,sans-serif}
+header{padding:22px;background:#15221d;border-bottom:1px solid #d6b56d}
+h1{color:#d6b56d;margin:0}
+main{max-width:1000px;margin:auto;padding:20px}
+.hero{padding:25px;background:#1c2d26;border-radius:18px;margin-bottom:20px}
+h2{color:#d6b56d}
+input,select,button,textarea{padding:12px;border-radius:10px;border:1px solid #405448;background:#15221d;color:white;width:100%;margin:5px 0}
+button{background:#d6b56d;color:#142018;font-weight:bold;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.card{background:#15221d;padding:16px;border-radius:15px;border:1px solid #405448}
+.card h3{color:#d6b56d}
+.small{color:#aab7ae;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>ATLAS AFFILIATE</h1>
+<p class="small">Discover. Share. Earn.</p>
+<select id="lang" onchange="changeLang()">
+<option value="fr">Français</option>
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+</header>
+<main>
+<section class="hero">
+<h2 id="welcome">Découvrez. Partagez. Gagnez.</h2>
+<p id="intro">Votre catalogue professionnel de produits et offres.</p>
+<h3>Clicks: <span id="clicks">0</span></h3>
+</section>
+<h2 id="catalog">Catalogue des offres</h2>
+<input id="search" placeholder="Rechercher..." oninput="render()">
+<div id="products" class="products"></div>
+<section class="hero">
+<h2 id="addTitle">Ajouter une offre</h2>
+<input id="name" placeholder="Nom du produit">
+<select id="category">
+<option>Technology</option><option>Fashion</option>
+<option>Home</option><option>Education</option>
+<option>Finance</option><option>Travel</option>
+<option>Beauty</option><option>Other</option>
+</select>
+<input id="url" placeholder="Lien Affiliate https://..." type="url">
+<input id="image" placeholder="Lien image (optionnel)">
+<textarea id="description" placeholder="Description"></textarea>
+<button onclick="addOffer()" id="save">Enregistrer</button>
+</section>
+<p class="small">Affiliate disclosure: some links may earn a commission. This app does not process payments or verify sales.</p>
+</main>
+<script>
+let offers=JSON.parse(localStorage.getItem("atlasOffers")||"[]");
+let clicks=Number(localStorage.getItem("atlasClicks")||0);
+document.getElementById("clicks").textContent=clicks;
+function addOffer(){
+let name=document.getElementById("name").value.trim();
+let url=document.getElementById("url").value.trim();
+if(!name||!url){alert("Enter a product name and affiliate link");return;}
+offers.push({
+id:Date.now(),name,
+category:document.getElementById("category").value,
+url,image:document.getElementById("image").value,
+description:document.getElementById("description").value
+});
+localStorage.setItem("atlasOffers",JSON.stringify(offers));
+document.getElementById("name").value="";
+document.getElementById("url").value="";
+document.getElementById("image").value="";
+document.getElementById("description").value="";
+render();
+}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let box=document.getElementById("products");
+box.innerHTML="";
+offers.filter(o=>(o.name+" "+o.category).toLowerCase().includes(q)).forEach(o=>{
+let card=document.createElement("div");
+card.className="card";
+let title=document.createElement("h3");title.textContent=o.name;
+let cat=document.createElement("p");cat.textContent=o.category;
+let desc=document.createElement("p");desc.textContent=o.description||"";
+let visit=document.createElement("button");visit.textContent="Visit offer";
+visit.onclick=()=>{clicks++;localStorage.setItem("atlasClicks",clicks);document.getElementById("clicks").textContent=clicks;window.open(o.url,"_blank","noopener");};
+let remove=document.createElement("button");remove.textContent="Remove";
+remove.onclick=()=>{offers=offers.filter(x=>x.id!==o.id);localStorage.setItem("atlasOffers",JSON.stringify(offers));render();};
+card.append(title,cat,desc,visit,remove);box.appendChild(card);
+});
+}
+function changeLang(){
+let l=document.getElementById("lang").value;
+let text={
+fr:["Découvrez. Partagez. Gagnez.","Votre catalogue professionnel de produits et offres.","Catalogue des offres","Ajouter une offre","Enregistrer"],
+en:["Discover. Share. Earn.","Your professional product and offer catalog.","Offer catalog","Add an offer","Save"],
+ar:["اكتشف. شارك. اربح.","كتالوجك الاحترافي للمنتجات والعروض.","كتالوج العروض","إضافة عرض","حفظ"]
+}[l];
+document.getElementById("welcome").textContent=text[0];
+document.getElementById("intro").textContent=text[1];
+document.getElementById("catalog").textContent=text[2];
+document.getElementById("addTitle").textContent=text[3];
+document.getElementById("save").textContent=text[4];
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+</script>
+</body>
+  </html>
+  
