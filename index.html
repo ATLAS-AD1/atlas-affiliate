@@ -107,7 +107,7 @@ document.getElementById("description").value="";
 render();
 }
 function render(){
-let q=document.getElementById("search").value.toLowerCase();
+let category=document.getElementById("filter").value;
 let box=document.getElementById("products");
 box.innerHTML="";
 offers.filter(o=>(o.name+" "+o.category).toLowerCase().includes(q)).forEach(o=>{
