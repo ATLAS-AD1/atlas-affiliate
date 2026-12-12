@@ -1,0 +1,19 @@
+
+{
+  "name": "Atlas Affiliate",
+  "short_name": "Atlas",
+  "description": "Multilingual affiliate marketplace",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1512",
+  "theme_color": "#101a17",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
