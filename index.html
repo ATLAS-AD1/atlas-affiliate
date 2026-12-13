@@ -226,7 +226,13 @@ const icons = {
 "Software & Digital Services":"💻",
 "Other":"🌍"
 };
+const SUPABASE_URL = "حط هنا Project URL";
+const SUPABASE_PUBLISHABLE_KEY = "حط هنا Publishable key";
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 let offers = [];
 let clicks = Number(localStorage.getItem("atlasClicks") || 0);
 
