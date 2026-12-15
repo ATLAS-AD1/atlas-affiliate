@@ -1,600 +1,114 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101a17">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1110">
+<meta name="description" content="Atlas Affiliate — découvrez des offres dans plusieurs catégories.">
 <title>Atlas Affiliate</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
-:root{
---bg:#0b1110;--panel:#121d19;--gold:#d6b45c;
---green:#1c382c;--text:#f4f1e8;--muted:#a8b1aa;
---border:#29372f;--danger:#b94b4b;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 15px;background:linear-gradient(135deg,#101a17,#1b3025);border-bottom:1px solid var(--gold)}
-.logo{font-size:29px;font-weight:900;color:var(--gold);letter-spacing:2px}
-header p{color:var(--muted)}
-nav{display:flex;justify-content:center;gap:10px;padding:12px;background:#0e1713;flex-wrap:wrap}
-button,select,input,textarea{font:inherit;padding:12px;border-radius:9px}
-button{cursor:pointer;border:0;background:var(--gold);color:#17140b;font-weight:bold}
-button:hover{filter:brightness(1.1)}
-select,input,textarea{background:#0d1712;color:white;border:1px solid var(--border);width:100%}
-.secondary{background:#26372e;color:white}
-.danger{background:var(--danger);color:white}
-.container{max-width:1150px;margin:auto;padding:18px}
-.hero{text-align:center;padding:30px 10px}
-.hero h1{color:var(--gold);font-size:30px}
-.hero p,.notice{color:var(--muted);line-height:1.7}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
-.stat,.panel,.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px}
-.stat strong{display:block;color:var(--gold);font-size:22px}
-.stat span{color:var(--muted);font-size:13px}
-.section-title{color:var(--gold);margin:25px 0 15px}
-.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:20px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
-.card{padding:0;overflow:hidden}
-.card img{width:100%;height:165px;object-fit:cover;background:#18251e}
-.card-body{padding:14px}
-.card h3{margin:5px 0 10px}
-.card p{color:var(--muted);font-size:14px;line-height:1.5}
-.price{color:var(--gold);font-weight:bold}
-.category{display:inline-block;background:var(--green);color:#e5d49c;padding:5px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.actions button{flex:1}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.full{grid-column:1/-1}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.field{min-width:0}
-.hidden{display:none!important}
-.panel{margin:25px 0}
-#message,#adminMessage{margin:12px 0;color:var(--gold);font-size:14px}
-footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border);margin-top:35px}
-@media(max-width:600px){
-.toolbar,.form-grid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.hero h1{font-size:24px}
-}
+:root{--bg:#0b1110;--panel:#121d19;--panel2:#182720;--gold:#d6b45c;--green:#1c382c;--text:#f3f4ef;--muted:#aab5ad;--line:#2a3b32;--danger:#d96b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 18px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px}.brand strong{letter-spacing:1.5px;color:var(--gold);font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px}.btn.primary{background:var(--gold);color:#17170f;border-color:var(--gold);font-weight:700}.btn.danger{border-color:#693b3b;color:#ffb7b7}.btn:disabled{opacity:.5;cursor:not-allowed}.hero{padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#17261f,#101815);margin-bottom:18px}.hero h1{margin:0 0 6px;font-size:clamp(25px,5vw,38px)}.hero p{margin:0;color:var(--muted)}.filters{display:grid;grid-template-columns:1fr minmax(170px,250px);gap:10px;margin:18px 0}.field{width:100%;background:#0e1713;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);outline:none}.field:focus{border-color:var(--gold)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px}.sectionhead h2{font-size:18px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.offer{overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:15px;display:flex;flex-direction:column;min-width:0}.offer img{width:100%;height:165px;object-fit:cover;background:#17231d}.offerbody{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.tag{display:inline-block;color:var(--gold);font-size:12px}.offer h3{margin:0;font-size:16px;overflow-wrap:anywhere}.price{color:var(--gold);font-weight:700}.desc{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.offer .btn{margin-top:auto}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.hidden{display:none!important}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}.panel h2,.panel h3{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formgrid .wide{grid-column:1/-1}textarea.field{min-height:85px;resize:vertical}.adminbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{padding:14px;background:#0e1713;border:1px solid var(--line);border-radius:12px}.stat b{display:block;color:var(--gold);font-size:24px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold)}.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}.dialog{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.dialog img{width:100%;max-height:280px;object-fit:cover;border-radius:12px}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dialoghead h2{margin:0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px}.notice{padding:10px 12px;border-radius:10px;background:#17271f;color:#cfe6d5;margin:10px 0}.error{background:#321b1b;color:#ffcaca}@media(max-width:620px){.wrap{padding:12px}.filters{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.brand strong{font-size:16px}.hero{padding:20px}.offer img{height:145px}}
 </style>
 </head>
-
 <body>
-<header>
-<div class="logo">ATLAS AFFILIATE</div>
-<p id="subtitle">Discover products, services and opportunities worldwide</p>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><img src="./icon.svg" alt="Atlas Affiliate"><div><strong>ATLAS AFFILIATE</strong><small>DISCOVER · COMPARE · CHOOSE</small></div></div>
+  <div class="actions">
+    <select id="language" class="field" aria-label="Language" style="width:auto;min-width:100px">
+      <option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option>
+    </select>
+    <button class="btn" id="adminToggle">Admin Login</button>
+  </div>
 </header>
-
-<nav>
-<select id="language" style="width:auto">
-<option value="fr">🇫🇷 Français</option>
-<option value="en">🇬🇧 English</option>
-<option value="ar">🇲🇦 العربية</option>
-<option value="es">🇪🇸 Español</option>
-</select>
-<button class="secondary" id="loginButton">Admin Login</button>
-<button class="secondary hidden" id="logoutButton">Logout</button>
-</nav>
-
-<main class="container">
 <section class="hero">
-<h1 id="heroTitle">Explore the world of opportunities</h1>
-<p id="heroText">Discover products, services and selected offers worldwide.</p>
+  <h1 data-i18n="heroTitle">Trouvez votre prochaine bonne offre.</h1>
+  <p data-i18n="heroText">Explorez des offres sélectionnées dans plusieurs domaines.</p>
 </section>
-
-<section class="stats">
-<div class="stat"><strong id="offerCount">0</strong><span id="offersLabel">Available offers</span></div>
-<div class="stat"><strong id="clickCount">0</strong><span id="clicksLabel">Offer visits</span></div>
-</section>
-
-<section>
-<h2 class="section-title" id="offersTitle">Explore offers</h2>
-<div class="toolbar">
-<input id="search" placeholder="Search offers...">
-<select id="categoryFilter"><option value="all">All categories</option></select>
+<div class="filters">
+  <input id="search" class="field" data-placeholder="search" placeholder="Rechercher une offre...">
+  <select id="category" class="field"><option value="">Toutes les catégories</option></select>
 </div>
-<div id="offersGrid" class="grid"></div>
-<p id="emptyMessage" class="notice hidden">No offers found.</p>
-<p id="loadingMessage" class="notice">Loading offers...</p>
-</section>
-
-<section id="loginPanel" class="panel hidden">
-<h2 class="section-title" id="loginTitle">Administrator login</h2>
-<div class="field">
-<label id="emailLabel">Email</label>
-<input id="adminEmail" type="email" autocomplete="username">
-</div>
-<br>
-<div class="field">
-<label id="passwordLabel">Password</label>
-<input id="adminPassword" type="password" autocomplete="current-password">
-</div>
-<br>
-<button id="loginSubmit">Login</button>
-<button class="secondary" id="cancelLogin">Cancel</button>
-<div id="message"></div>
-</section>
+<div class="sectionhead"><h2 data-i18n="offers">Offres disponibles</h2><span class="muted" id="offerCount"></span></div>
+<div id="offers" class="grid"></div>
+<div id="empty" class="empty hidden" data-i18n="empty">Aucune offre trouvée.</div>
 
 <section id="adminPanel" class="panel hidden">
-<h2 class="section-title" id="adminTitle">Administration</h2>
-<p class="notice" id="adminDescription">Add and manage your affiliate offers.</p>
-<form id="offerForm">
-<div class="form-grid">
-<div class="field">
-<label id="nameLabel">Offer name *</label>
-<input id="offerName" required maxlength="120">
-</div>
-<div class="field">
-<label id="priceLabel">Price</label>
-<input id="offerPrice" maxlength="50">
-</div>
-<div class="field">
-<label id="categoryLabel">Category *</label>
-<select id="offerCategory" required></select>
-</div>
-<div class="field">
-<label id="imageLabel">Image URL</label>
-<input id="offerImage" type="url" placeholder="https://...">
-</div>
-<div class="field full">
-<label id="urlLabel">Affiliate link *</label>
-<input id="offerUrl" type="url" required placeholder="https://...">
-</div>
-<div class="field full">
-<label id="descriptionLabel">Description</label>
-<textarea id="offerDescription" rows="3"></textarea>
-</div>
-<div class="field full actions">
-<button type="submit" id="saveButton">Add offer</button>
-<button type="button" class="secondary hidden" id="cancelEdit">Cancel edit</button>
-</div>
-</div>
-</form>
-<div id="adminMessage"></div>
+  <div class="sectionhead"><h2 data-i18n="admin">Administration</h2><button class="btn danger" id="logout">Déconnexion</button></div>
+  <div id="adminMessage" class="notice hidden"></div>
+  <div class="adminbar">
+    <button class="btn primary" id="newOffer" data-i18n="newOffer">Ajouter une offre</button>
+    <button class="btn" id="exportCsv" data-i18n="export">Exporter CSV</button>
+    <button class="btn" id="refreshAnalytics" data-i18n="refresh">Actualiser statistiques</button>
+  </div>
+  <div id="offerFormBox" class="panel hidden">
+    <h3 id="formTitle">Nouvelle offre</h3>
+    <form id="offerForm" class="formgrid">
+      <input type="hidden" id="offerId">
+      <input class="field" id="offerName" required maxlength="140" placeholder="Nom de l'offre">
+      <select class="field" id="offerCategory" required></select>
+      <input class="field" id="offerPrice" placeholder="Prix (ex. 99 DH)">
+      <input class="field" id="offerImage" type="url" placeholder="URL de l'image (https://...)">
+      <textarea class="field wide" id="offerDescription" placeholder="Description"></textarea>
+      <input class="field wide" id="offerUrl" type="url" required placeholder="Lien affilié (https://...)">
+      <div class="wide actions"><button class="btn primary" type="submit" data-i18n="save">Enregistrer</button><button class="btn" type="button" id="cancelForm" data-i18n="cancel">Annuler</button></div>
+    </form>
+  </div>
+  <h3 data-i18n="analytics">Statistiques des clics</h3>
+  <div class="stats"><div class="stat"><span data-i18n="totalClicks">Total des clics enregistrés</span><b id="totalClicks">—</b></div><div class="stat"><span data-i18n="offersCount">Nombre d'offres</span><b id="adminOfferCount">—</b></div><div class="stat"><span data-i18n="lastUpdate">Dernière actualisation</span><b id="lastUpdate" style="font-size:14px">—</b></div></div>
+  <p class="muted" style="font-size:12px" data-i18n="analyticsNote">Les clics ne représentent pas des ventes ou des commissions confirmées.</p>
+  <div class="tablewrap"><table><thead><tr><th>Offre</th><th>Clics</th><th>Actions</th></tr></thead><tbody id="adminOffers"></tbody></table></div>
 </section>
-</main>
+<footer class="footer">© <span id="year"></span> Atlas Affiliate</footer>
+</div>
 
-<footer>
-<div>© <span id="year"></span> Atlas Affiliate</div>
-<p id="footerText">Affiliate links may generate commissions after qualifying purchases or actions.</p>
-</footer>
-
+<div id="detailModal" class="modal hidden"><div class="dialog">
+  <div class="dialoghead"><h2 id="detailName"></h2><button class="btn" id="closeDetail">✕</button></div>
+  <p class="tag" id="detailCategory"></p><img id="detailImage" alt="" class="hidden">
+  <p class="price" id="detailPrice"></p><p id="detailDescription" class="muted"></p>
+  <a id="detailLink" class="btn primary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="visit">Visiter l'offre</a>
+</div></div>
+<div id="loginModal" class="modal hidden"><div class="dialog" style="max-width:420px">
+  <div class="dialoghead"><h2 data-i18n="adminLogin">Connexion Admin</h2><button class="btn" id="closeLogin">✕</button></div>
+  <form id="loginForm"><label class="muted">Email</label><input class="field" id="email" type="email" autocomplete="username" required><label class="muted">Password</label><input class="field" id="password" type="password" autocomplete="current-password" required><button class="btn primary" style="width:100%;margin-top:12px" type="submit" data-i18n="login">Se connecter</button></form>
+  <div id="loginMessage" class="notice hidden"></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://gbolodgbtakttvbsloji.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Hven2zZIrzEXv-S9imY6rA_oUEZyPTa";
-const ADMIN_UID="adc604b9-32c9-45ca-84cd-45329ddedda3";
-
-let db=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
-
-const categories=[
-"Trading & Brokers","Cars","Motorcycles","Real Estate",
-"Electronics","Fashion","Home & Furniture","Travel & Hotels",
-"Education & Courses","Beauty & Health","Sports & Fitness",
-"Gaming","Software & Digital Services","Other"
-];
-
-const icons={
-"Trading & Brokers":"📈","Cars":"🚗","Motorcycles":"🏍️",
-"Real Estate":"🏠","Electronics":"📱","Fashion":"👕",
-"Home & Furniture":"🛋️","Travel & Hotels":"✈️",
-"Education & Courses":"🎓","Beauty & Health":"✨",
-"Sports & Fitness":"⚽","Gaming":"🎮",
-"Software & Digital Services":"💻","Other":"🌍"
+(() => {
+'use strict';
+const SUPABASE_URL='https://gbolodgbtakttvbsloji.supabase.co';
+const SUPABASE_KEY='sb_publishable_Hven2zZIrzEXv-S9imY6rA_oUEZyPTa';
+const ADMIN_UID='adc604b9-32c9-45ca-84cd-45329ddedda3';
+const CATEGORIES=['Trading & Brokers','Cars','Motorcycles','Real Estate','Electronics','Fashion','Home & Furniture','Travel & Hotels','Education & Courses','Beauty & Health','Sports & Fitness','Gaming','Software & Digital Services','Other'];
+const translations={
+fr:{heroTitle:'Trouvez votre prochaine bonne offre.',heroText:'Explorez des offres sélectionnées dans plusieurs domaines.',offers:'Offres disponibles',search:'Rechercher une offre...',all:'Toutes les catégories',empty:'Aucune offre trouvée.',admin:'Administration',newOffer:'Ajouter une offre',export:'Exporter CSV',refresh:'Actualiser statistiques',save:'Enregistrer',cancel:'Annuler',analytics:'Statistiques des clics',totalClicks:'Total des clics enregistrés',offersCount:"Nombre d'offres",lastUpdate:'Actualisation',analyticsNote:'Les clics ne représentent pas des ventes ou des commissions confirmées.',visit:"Visiter l'offre",adminLogin:'Connexion Admin',login:'Se connecter',details:'Détails',edit:'Modifier',delete:'Supprimer',confirmDelete:'Supprimer cette offre ?',loading:'Chargement...',loginRequired:'Connectez-vous avec le compte administrateur.',badAdmin:'Ce compte ne possède pas les droits administrateur.',saved:'Offre enregistrée.',deleted:'Offre supprimée.',clickError:'Le clic n’a pas pu être enregistré, mais le lien reste accessible.'},
+en:{heroTitle:'Find your next great offer.',heroText:'Explore selected offers across multiple categories.',offers:'Available offers',search:'Search offers...',all:'All categories',empty:'No offers found.',admin:'Administration',newOffer:'Add an offer',export:'Export CSV',refresh:'Refresh analytics',save:'Save',cancel:'Cancel',analytics:'Click analytics',totalClicks:'Total recorded clicks',offersCount:'Number of offers',lastUpdate:'Updated',analyticsNote:'Clicks are not confirmed sales or commissions.',visit:'Visit offer',adminLogin:'Admin Login',login:'Sign in',details:'Details',edit:'Edit',delete:'Delete',confirmDelete:'Delete this offer?',loading:'Loading...',loginRequired:'Sign in with the administrator account.',badAdmin:'This account is not authorized as admin.',saved:'Offer saved.',deleted:'Offer deleted.',clickError:'The click could not be recorded, but the link is still available.'},
+ar:{heroTitle:'اكتشف عرضك القادم.',heroText:'تصفح عروضاً مختارة في مجالات متعددة.',offers:'العروض المتاحة',search:'ابحث عن عرض...',all:'جميع الفئات',empty:'لم يتم العثور على عروض.',admin:'لوحة الإدارة',newOffer:'إضافة عرض',export:'تصدير CSV',refresh:'تحديث الإحصائيات',save:'حفظ',cancel:'إلغاء',analytics:'إحصائيات النقرات',totalClicks:'مجموع النقرات المسجلة',offersCount:'عدد العروض',lastUpdate:'آخر تحديث',analyticsNote:'النقرات لا تعني مبيعات أو عمولات مؤكدة.',visit:'زيارة العرض',adminLogin:'دخول المدير',login:'تسجيل الدخول',details:'التفاصيل',edit:'تعديل',delete:'حذف',confirmDelete:'هل تريد حذف هذا العرض؟',loading:'جار التحميل...',loginRequired:'سجل الدخول بحساب المدير.',badAdmin:'هذا الحساب لا يملك صلاحيات المدير.',saved:'تم حفظ العرض.',deleted:'تم حذف العرض.',clickError:'تعذر تسجيل النقرة، لكن الرابط ما زال متاحاً.'},
+es:{heroTitle:'Encuentra tu próxima gran oferta.',heroText:'Explora ofertas seleccionadas en varias categorías.',offers:'Ofertas disponibles',search:'Buscar ofertas...',all:'Todas las categorías',empty:'No se encontraron ofertas.',admin:'Administración',newOffer:'Añadir oferta',export:'Exportar CSV',refresh:'Actualizar estadísticas',save:'Guardar',cancel:'Cancelar',analytics:'Estadísticas de clics',totalClicks:'Total de clics registrados',offersCount:'Número de ofertas',lastUpdate:'Actualizado',analyticsNote:'Los clics no representan ventas ni comisiones confirmadas.',visit:'Visitar oferta',adminLogin:'Acceso Admin',login:'Iniciar sesión',details:'Detalles',edit:'Editar',delete:'Eliminar',confirmDelete:'¿Eliminar esta oferta?',loading:'Cargando...',loginRequired:'Inicia sesión con la cuenta administradora.',badAdmin:'Esta cuenta no tiene permisos de administrador.',saved:'Oferta guardada.',deleted:'Oferta eliminada.',clickError:'No se pudo registrar el clic, pero el enlace sigue disponible.'}
 };
-
-const languages={
-fr:{
-subtitle:"Découvrez des produits et opportunités dans le monde entier",
-hero:"Explorez le monde des opportunités",
-heroText:"Découvrez des produits, services et offres sélectionnés.",
-offers:"Explorer les offres",available:"Offres disponibles",visits:"Visites des offres",
-search:"Rechercher une offre...",all:"Toutes les catégories",empty:"Aucune offre trouvée.",
-login:"Connexion admin",logout:"Déconnexion",loginTitle:"Connexion administrateur",
-email:"E-mail",password:"Mot de passe",cancel:"Annuler",admin:"Administration",
-adminDesc:"Ajoutez et gérez vos offres d'affiliation.",name:"Nom de l'offre *",
-price:"Prix",category:"Catégorie *",image:"URL de l'image",url:"Lien affilié *",
-description:"Description",save:"Ajouter l'offre",editSave:"Enregistrer les modifications",
-cancelEdit:"Annuler la modification",visit:"Voir l'offre",edit:"Modifier",
-delete:"Supprimer",footer:"Les liens affiliés peuvent générer des commissions après une action admissible.",
-loading:"Chargement des offres...",loadError:"Impossible de charger les offres.",
-loginError:"Connexion impossible. Vérifiez vos identifiants.",
-adminOnly:"Accès réservé à l'administrateur.",saved:"Offre enregistrée.",
-deleted:"Offre supprimée.",saveError:"Erreur lors de l'enregistrement.",
-confirm:"Voulez-vous vraiment supprimer cette offre ?"
-},
-en:{
-subtitle:"Discover products and opportunities worldwide",
-hero:"Explore the world of opportunities",
-heroText:"Discover selected products, services and offers.",
-offers:"Explore offers",available:"Available offers",visits:"Offer visits",
-search:"Search offers...",all:"All categories",empty:"No offers found.",
-login:"Admin Login",logout:"Logout",loginTitle:"Administrator login",
-email:"Email",password:"Password",cancel:"Cancel",admin:"Administration",
-adminDesc:"Add and manage your affiliate offers.",name:"Offer name *",
-price:"Price",category:"Category *",image:"Image URL",url:"Affiliate link *",
-description:"Description",save:"Add offer",editSave:"Save changes",
-cancelEdit:"Cancel edit",visit:"View offer",edit:"Edit",delete:"Delete",
-footer:"Affiliate links may generate commissions after qualifying actions.",
-loading:"Loading offers...",loadError:"Unable to load offers.",
-loginError:"Login failed. Check your email and password.",
-adminOnly:"Administrator access only.",saved:"Offer saved.",
-deleted:"Offer deleted.",saveError:"Error while saving.",
-confirm:"Are you sure you want to delete this offer?"
-},
-ar:{
-subtitle:"اكتشف المنتجات والفرص من جميع أنحاء العالم",
-hero:"اكتشف عالم الفرص",heroText:"اكتشف منتجات وخدمات وعروضاً مختارة.",
-offers:"اكتشف العروض",available:"العروض المتاحة",visits:"زيارات العروض",
-search:"ابحث عن عرض...",all:"جميع الفئات",empty:"لم يتم العثور على عروض.",
-login:"دخول الإدارة",logout:"تسجيل الخروج",loginTitle:"دخول المسؤول",
-email:"البريد الإلكتروني",password:"كلمة المرور",cancel:"إلغاء",admin:"الإدارة",
-adminDesc:"أضف عروض التسويق بالعمولة وقم بإدارتها.",name:"اسم العرض *",
-price:"السعر",category:"الفئة *",image:"رابط الصورة",url:"رابط الإحالة *",
-description:"الوصف",save:"إضافة العرض",editSave:"حفظ التعديلات",
-cancelEdit:"إلغاء التعديل",visit:"شاهد العرض",edit:"تعديل",delete:"حذف",
-footer:"قد تحقق روابط الإحالة عمولة بعد إتمام عملية مؤهلة.",
-loading:"جارٍ تحميل العروض...",loadError:"تعذر تحميل العروض.",
-loginError:"تعذر تسجيل الدخول. تحقق من بياناتك.",
-adminOnly:"الدخول مخصص للمسؤول فقط.",saved:"تم حفظ العرض.",
-deleted:"تم حذف العرض.",saveError:"حدث خطأ أثناء الحفظ.",
-confirm:"هل أنت متأكد أنك تريد حذف هذا العرض؟"
-},
-es:{
-subtitle:"Descubre productos y oportunidades en todo el mundo",
-hero:"Explora el mundo de las oportunidades",
-heroText:"Descubre productos, servicios y ofertas seleccionadas.",
-offers:"Explorar ofertas",available:"Ofertas disponibles",visits:"Visitas a ofertas",
-search:"Buscar ofertas...",all:"Todas las categorías",empty:"No se encontraron ofertas.",
-login:"Acceso administrador",logout:"Cerrar sesión",loginTitle:"Acceso de administrador",
-email:"Correo electrónico",password:"Contraseña",cancel:"Cancelar",admin:"Administración",
-adminDesc:"Añade y gestiona tus ofertas de afiliación.",name:"Nombre de la oferta *",
-price:"Precio",category:"Categoría *",image:"URL de imagen",url:"Enlace de afiliado *",
-description:"Descripción",save:"Añadir oferta",editSave:"Guardar cambios",
-cancelEdit:"Cancelar edición",visit:"Ver oferta",edit:"Editar",delete:"Eliminar",
-footer:"Los enlaces de afiliado pueden generar comisiones tras acciones válidas.",
-loading:"Cargando ofertas...",loadError:"No se pudieron cargar las ofertas.",
-loginError:"No se pudo iniciar sesión. Comprueba tus datos.",
-adminOnly:"Acceso exclusivo para el administrador.",saved:"Oferta guardada.",
-deleted:"Oferta eliminada.",saveError:"Error al guardar.",
-confirm:"¿Seguro que quieres eliminar esta oferta?"
-}
-};
-
-let lang="fr";
-let offers=[];
-let currentUser=null;
-let editingId=null;
-let clickCount=Number(localStorage.getItem("atlasClicks")||0);
-
+let lang='fr',offers=[],user=null,clickRows=[];
 const $=id=>document.getElementById(id);
-const t=key=>languages[lang][key]||key;
-
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
-}
-
-function fillCategories(){
-$("categoryFilter").innerHTML=`<option value="all">${t("all")}</option>`;
-$("offerCategory").innerHTML="";
-categories.forEach(cat=>{
-const label=(icons[cat]||"🌍")+" "+cat;
-$("categoryFilter").add(new Option(label,cat));
-$("offerCategory").add(new Option(label,cat));
-});
-}
-
-function changeLanguage(){
-lang=$("language").value;
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-
-const fields={
-subtitle:"subtitle",heroTitle:"hero",heroText:"heroText",
-offersTitle:"offers",offersLabel:"available",clicksLabel:"visits",
-emptyMessage:"empty",loginButton:"login",logoutButton:"logout",
-loginTitle:"loginTitle",emailLabel:"email",passwordLabel:"password",
-cancelLogin:"cancel",adminTitle:"admin",adminDescription:"adminDesc",
-nameLabel:"name",priceLabel:"price",categoryLabel:"category",
-imageLabel:"image",urlLabel:"url",descriptionLabel:"description",
-footerText:"footer",loadingMessage:"loading"
-};
-
-Object.keys(fields).forEach(id=>{
-$(id).textContent=t(fields[id]);
-});
-
-$("search").placeholder=t("search");
-$("saveButton").textContent=editingId?t("editSave"):t("save");
-$("cancelEdit").textContent=t("cancelEdit");
-
-fillCategories();
-renderOffers();
-}
-
-function updateStats(){
-$("offerCount").textContent=offers.length;
-$("clickCount").textContent=clickCount;
-}
-
-function renderOffers(){
-const term=$("search").value.toLowerCase().trim();
-const category=$("categoryFilter").value;
-
-const filtered=offers.filter(o=>{
-const matchCategory=category==="all"||o.category===category;
-const content=[o.name,o.description,o.category].join(" ").toLowerCase();
-return matchCategory&&content.includes(term);
-});
-
-$("offersGrid").innerHTML="";
-$("emptyMessage").classList.toggle("hidden",filtered.length!==0);
-
-filtered.forEach(o=>{
-const card=document.createElement("article");
-card.className="card";
-
-const img=document.createElement("img");
-img.alt=o.name||"Offer";
-img.loading="lazy";
-img.src=o.image||"";
-img.onerror=()=>{img.style.display="none";};
-card.appendChild(img);
-
-const body=document.createElement("div");
-body.className="card-body";
-
-body.innerHTML=`
-<span class="category">${escapeHTML(icons[o.category]||"🌍")} ${escapeHTML(o.category)}</span>
-<h3>${escapeHTML(o.name)}</h3>
-<div class="price">${escapeHTML(o.price||"")}</div>
-<p>${escapeHTML(o.description||"")}</p>
-<div class="actions">
-<button class="visitButton">${escapeHTML(t("visit"))}</button>
-${currentUser?`
-<button class="secondary editButton">${escapeHTML(t("edit"))}</button>
-<button class="danger deleteButton">${escapeHTML(t("delete"))}</button>
-`:""}
-</div>`;
-
-card.appendChild(body);
-
-body.querySelector(".visitButton").addEventListener("click",()=>{
-if(!o.affiliate_url)return;
-clickCount++;
-localStorage.setItem("atlasClicks",String(clickCount));
-updateStats();
-window.open(o.affiliate_url,"_blank","noopener,noreferrer");
-});
-
-if(currentUser){
-body.querySelector(".editButton").addEventListener("click",()=>editOffer(o));
-body.querySelector(".deleteButton").addEventListener("click",()=>deleteOffer(o.id));
-}
-
-$("offersGrid").appendChild(card);
-});
-}
-
-async function loadOffers(){
-$("loadingMessage").classList.remove("hidden");
-
-if(!db){
-$("loadingMessage").classList.add("hidden");
-showMessage("adminMessage","Supabase library could not load. Check your internet connection.");
-return;
-}
-
-const {data,error}=await db.from("offers")
-.select("*").order("created_at",{ascending:false});
-
-$("loadingMessage").classList.add("hidden");
-
-if(error){
-showMessage("adminMessage",t("loadError")+": "+error.message);
-return;
-}
-
-offers=data||[];
-renderOffers();
-updateStats();
-}
-
-/* LOGIN */
-function showMessage(id,message){
-$(id).textContent=message;
-}
-
-function showLogin(){
-$("loginPanel").classList.remove("hidden");
-$("adminPanel").classList.add("hidden");
-$("message").textContent="";
-$("loginPanel").scrollIntoView({behavior:"smooth",block:"center"});
-}
-
-function hideLogin(){
-$("loginPanel").classList.add("hidden");
-}
-
-async function login(){
-if(!db){
-showMessage("message","Supabase is not loaded. Check your connection.");
-return;
-}
-
-const email=$("adminEmail").value.trim();
-const password=$("adminPassword").value;
-
-if(!email||!password){
-showMessage("message","Enter your email and password.");
-return;
-}
-
-$("loginSubmit").disabled=true;
-showMessage("message","Signing in...");
-
-const {data,error}=await db.auth.signInWithPassword({email,password});
-$("loginSubmit").disabled=false;
-
-if(error){
-showMessage("message",error.message);
-return;
-}
-
-if(data.user.id!==ADMIN_UID){
-await db.auth.signOut();
-showMessage("message",t("adminOnly"));
-return;
-}
-
-currentUser=data.user;
-$("loginPanel").classList.add("hidden");
-$("adminPanel").classList.remove("hidden");
-$("loginButton").classList.add("hidden");
-$("logoutButton").classList.remove("hidden");
-
-renderOffers();
-$("adminPanel").scrollIntoView({behavior:"smooth"});
-}
-
-async function logout(){
-if(db)await db.auth.signOut();
-
-currentUser=null;
-$("adminPanel").classList.add("hidden");
-$("logoutButton").classList.add("hidden");
-$("loginButton").classList.remove("hidden");
-
-resetForm();
-renderOffers();
-}
-
-/* ADD AND EDIT OFFERS */
-function editOffer(o){
-editingId=o.id;
-
-$("offerName").value=o.name||"";
-$("offerPrice").value=o.price||"";
-$("offerCategory").value=o.category||"Other";
-$("offerImage").value=o.image||"";
-$("offerUrl").value=o.affiliate_url||"";
-$("offerDescription").value=o.description||"";
-
-$("saveButton").textContent=t("editSave");
-$("cancelEdit").classList.remove("hidden");
-$("adminPanel").scrollIntoView({behavior:"smooth"});
-}
-
-function resetForm(){
-editingId=null;
-$("offerForm").reset();
-$("saveButton").textContent=t("save");
-$("cancelEdit").classList.add("hidden");
-}
-
-async function saveOffer(event){
-event.preventDefault();
-
-if(!currentUser||!db)return;
-
-const offer={
-name:$("offerName").value.trim(),
-price:$("offerPrice").value.trim(),
-category:$("offerCategory").value,
-image:$("offerImage").value.trim(),
-affiliate_url:$("offerUrl").value.trim(),
-description:$("offerDescription").value.trim()
-};
-
-if(!offer.name||!offer.affiliate_url){
-showMessage("adminMessage","Please complete the required fields.");
-return;
-}
-
-$("saveButton").disabled=true;
-
-let result;
-
-if(editingId){
-result=await db.from("offers").update(offer).eq("id",editingId);
-}else{
-result=await db.from("offers").insert([offer]);
-}
-
-$("saveButton").disabled=false;
-
-if(result.error){
-showMessage("adminMessage",result.error.message);
-return;
-}
-
-resetForm();
-showMessage("adminMessage",t("saved"));
-await loadOffers();
-}
-
-async function deleteOffer(id){
-if(!currentUser||!db)return;
-if(!confirm(t("confirm")))return;
-
-const {error}=await db.from("offers").delete().eq("id",id);
-
-if(error){
-showMessage("adminMessage",error.message);
-return;
-}
-
-showMessage("adminMessage",t("deleted"));
-await loadOffers();
-}
-
-/* EVENTS */
-$("loginButton").addEventListener("click",showLogin);
-$("logoutButton").addEventListener("click",logout);
-$("cancelLogin").addEventListener("click",hideLogin);
-$("loginSubmit").addEventListener("click",login);
-$("cancelEdit").addEventListener("click",resetForm);
-$("offerForm").addEventListener("submit",saveOffer);
-$("language").addEventListener("change",changeLanguage);
-$("search").addEventListener("input",renderOffers);
-$("categoryFilter").addEventListener("change",renderOffers);
-
-/* INITIALIZATION */
-async function initialize(){
-$("year").textContent=new Date().getFullYear();
-
-fillCategories();
-changeLanguage();
-
-if(db){
-const {data}=await db.auth.getSession();
-
-if(data.session&&data.session.user.id===ADMIN_UID){
-currentUser=data.session.user;
-$("loginButton").classList.add("hidden");
-$("logoutButton").classList.remove("hidden");
-$("adminPanel").classList.remove("hidden");
-}
-}
-
-await loadOffers();
-renderOffers();
-updateStats();
-}
-
-initialize();
-
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./sw.js").catch(()=>{});
-});
-}
-</script>
-</body>
-</html>
+const t=k=>translations[lang][k]||translations.fr[k]||k;
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const validHttp=u=>{try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'}catch{return false}};
+const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('hidden','error');if(error)el.classList.add('error')}
+function hideMessage(id){$(id).classList.add('hidden')}
+function fillCats(){const opts=CATEGORIES.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');$('category').innerHTML=`<option value="">${t('all')}</option>`+opts;$('offerCategory').innerHTML=opts}
+function applyLanguage(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));const old=$('category').value;fillCats();$('category').value=old;render()}
+function render(){const q=$('search').value.trim().toLowerCase(),cat=$('category').value;const filtered=offers.filter(o=>(!cat||o.category===cat)&&(!q||[o.name,o.description,o.category].join(' ').toLowerCase().includes(q)));$('offers').innerHTML=filtered.map(o=>`<article class="offer"><img src="${validHttp(o.image)?escapeHTML(o.image):'./icon.svg'}" alt="${escapeHTML(o.name)}" loading="lazy" onerror="this.src='./icon.svg'"><div class="offerbody"><span class="tag">${escapeHTML(o.category)}</span><h3>${escapeHTML(o.name)}</h3>${o.price?`<div class="price">${escapeHTML(o.price)}</div>`:''}<p class="desc">${escapeHTML(o.description||'')}</p><button class="btn" data-detail="${o.id}">${t('details')}</button></div></article>`).join('');$('empty').classList.toggle('hidden',filtered.length!==0);$('offerCount').textContent=filtered.length;$('offers').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>showDetail(b.dataset.detail)))}
+async function loadOffers(){if(!client){$('offers').innerHTML='<div class="empty">Supabase could not be loaded. Check your internet connection.</div>';return}const {data,error}=await client.from('offers').select('*').order('created_at',{ascending:false});if(error){$('offers').innerHTML='<div class="empty">Could not load offers. Check Supabase settings.</div>';console.error(error);return}offers=data||[];render();if(user?.id===ADMIN_UID)renderAdminRows()}
+function showDetail(id){const o=offers.find(x=>String(x.id)===String(id));if(!o)return;$('detailName').textContent=o.name;$('detailCategory').textContent=o.category;$('detailPrice').textContent=o.price||'';$('detailDescription').textContent=o.description||'';const im=$('detailImage');if(validHttp(o.image)){im.src=o.image;im.classList.remove('hidden')}else im.classList.add('hidden');const link=$('detailLink');link.href=validHttp(o.affiliate_url)?o.affiliate_url:'#';link.onclick=async e=>{if(!validHttp(o.affiliate_url)){e.preventDefault();return}try{const {error}=await client.from('click_events').insert({offer_id:o.id});if(error)console.warn('Click tracking:',error)}catch(err){console.warn(err)}};$('detailModal').classList.remove('hidden')}
+function closeDetail(){$('detailModal').classList.add('hidden')}
+function isAdmin(){return !!user&&user.id===ADMIN_UID}
+function showAdmin(){ $('adminPanel').classList.toggle('hidden',!isAdmin());$('adminToggle').textContent=isAdmin()?'Admin ✓':'Admin Login';if(isAdmin()){renderAdminRows();loadAnalytics()}}
+function resetForm(){ $('offerForm').reset();$('offerId').value='';$('formTitle').textContent=t('newOffer');$('offerFormBox').classList.add('hidden')}
+function renderAdminRows(){if(!isAdmin())return;const counts={};clickRows.forEach(r=>{counts[r.offer_id]=(counts[r.offer_id]||0)+1});$('adminOffers').innerHTML=offers.map(o=>`<tr><td>${escapeHTML(o.name)}</td><td>${counts[o.id]||0}</td><td><button class="btn" data-edit="${o.id}">${t('edit')}</button> <button class="btn danger" data-delete="${o.id}">${t('delete')}</button></td></tr>`).join('');$('adminOffers').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editOffer(b.dataset.edit));$('adminOffers').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteOffer(b.dataset.delete));$('adminOfferCount').textContent=offers.length}
+function editOffer(id){const o=offers.find(x=>String(x.id)===String(id));if(!o)return;$('offerId').value=o.id;$('offerName').value=o.name;$('offerCategory').value=o.category;$('offerPrice').value=o.price||'';$('offerImage').value=o.image||'';$('offerDescription').value=o.description||'';$('offerUrl').value=o.affiliate_url;$('formTitle').textContent=t('edit');$('offerFormBox').classList.remove('hidden');$('offerFormBox').scrollIntoView({behavior:'smooth',block:'start'})}
+async function deleteOffer(id){if(!confirm(t('confirmDelete')))return;const {error}=await client.from('offers').delete().eq('id',id);if(error){message('adminMessage',error.message,true);return}message('adminMessage',t('deleted'));await loadOffers();await loadAnalytics()}
+async function loadAnalytics(){if(!isAdmin())return;const {data,error}=await client.from('click_events').select('offer_id,clicked_at').order('clicked_at',{ascending:false}).limit(10000);if(error){$('totalClicks').textContent='N/A';console.warn('Analytics:',error.message);clickRows=[]}else{clickRows=data||[];$('totalClicks').textContent=clickRows.length.toLocaleString();} $('lastUpdate').textContent=new Date().toLocaleTimeString();renderAdminRows()}
+async function exportCsv(){if(!isAdmin())return;const rows=[['id','name','category','price','image','description','affiliate_url'],...offers.map(o=>[o.id,o.name,o.category,o.price,o.image,o.description,o.affiliate_url])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='atlas-affiliate-offers.csv';a.click();URL
